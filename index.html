@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <title>ZyrexCrack — Account Security Tool</title>
+
+  <style>
+    :root{
+      --bg:#05070b;
+      --surface:#090c12;
+      --surface2:#0d1118;
+      --border:rgba(255,255,255,.08);
+      --text:#f4f7fb;
+      --muted:#8993a4;
+      --blue:#3b82f6;
+      --blue2:#60a5fa;
+      --green:#22c55e;
+      --red:#ef4444;
+      --yellow:#f59e0b;
+      --radius:14px;
+    }
+
+    *{
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 50% -10%,rgba(37,99,235,.18),transparent 35%),
+        linear-gradient(180deg,#05070b,#030407);
+      color:var(--text);
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    button,input{
+      font:inherit;
+    }
+
+    button{
+      cursor:pointer;
+    }
+
+    .shell{
+      width:min(calc(100% - 32px),760px);
+      margin:auto;
+      padding:20px 0 45px;
+    }
+
+    /* NAV */
+
+    .navbar{
+      height:56px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid var(--border);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:15px;
+      font-weight:700;
+      letter-spacing:-.02em;
+    }
+
+    .brand-mark{
+      width:31px;
+      height:31px;
+      display:grid;
+      place-items:center;
+      border-radius:9px;
+      border:1px solid rgba(59,130,246,.35);
+      background:rgba(59,130,246,.08);
+      color:var(--blue2);
+      font-size:12px;
+      font-weight:900;
+    }
+
+    .status{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .status-dot{
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 0 4px rgba(34,197,94,.08);
+    }
+
+    /* HERO */
+
+    .hero{
+      text-align:center;
+      padding:78px 0 44px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:6px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:rgba(255,255,255,.025);
+      color:var(--muted);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .eyebrow span{
+      color:var(--blue2);
+    }
+
+    h1{
+      margin:19px auto 15px;
+      max-width:650px;
+      font-size:clamp(40px,8vw,66px);
+      line-height:.98;
+      letter-spacing:-.06em;
+      font-weight:750;
+    }
+
+    .hero p{
+      max-width:560px;
+      margin:auto;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+    }
+
+    /* PANEL */
+
+    .panel{
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:rgba(9,12,18,.94);
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .panel-header{
+      padding:19px 21px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+    }
+
+    .panel-title{
+      margin:0;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .panel-subtitle{
+      margin:5px 0 0;
+      color:#697386;
+      font-size:11px;
+    }
+
+    .secure-tag{
+      padding:5px 8px;
+      border-radius:6px;
+      color:#86efac;
+      background:rgba(34,197,94,.07);
+      border:1px solid rgba(34,197,94,.12);
+      font-size:9px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .panel-body{
+      padding:21px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#d8dee8;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .input-wrap{
+      position:relative;
+    }
+
+    input{
+      width:100%;
+      height:48px;
+      padding:0 14px;
+      outline:none;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#0c1017;
+      color:var(--text);
+      transition:.2s;
+    }
+
+    input::placeholder{
+      color:#4d5665;
+    }
+
+    input:focus{
+      border-color:rgba(59,130,246,.7);
+      box-shadow:0 0 0 3px rgba(59,130,246,.09);
+    }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      margin-top:9px;
+      color:#5f6979;
+      font-size:10px;
+    }
+
+    .action{
+      width:100%;
+      height:48px;
+      margin-top:18px;
+      border:0;
+      border-radius:8px;
+      background:linear-gradient(135deg,#3b82f6,#2563eb);
+      color:white;
+      font-size:12px;
+      font-weight:750;
+      transition:.18s;
+    }
+
+    .action:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.08);
+    }
+
+    .action:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    /* TERMINAL */
+
+    .terminal{
+      display:none;
+      margin-top:15px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:#05070a;
+    }
+
+    .terminal.active{
+      display:block;
+    }
+
+    .terminal-head{
+      height:37px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:0 12px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .terminal-head i{
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#303641;
+    }
+
+    .terminal-title{
+      margin-left:7px;
+      color:#5f6876;
+      font-family:monospace;
+      font-size:9px;
+    }
+
+    .terminal-body{
+      padding:15px;
+      min-height:190px;
+      font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+      font-size:10px;
+      line-height:1.9;
+    }
+
+    .log{
+      opacity:0;
+      animation:logIn .2s forwards;
+    }
+
+    .log.gray{
+      color:#687180;
+    }
+
+    .log.blue{
+      color:#93c5fd;
+    }
+
+    .log.green{
+      color:#86efac;
+    }
+
+    .log.yellow{
+      color:#fcd34d;
+    }
+
+    @keyframes logIn{
+      to{
+        opacity:1;
+      }
+    }
+
+    .progress{
+      height:3px;
+      margin:4px 0 11px;
+      overflow:hidden;
+      border-radius:10px;
+      background:#161b24;
+    }
+
+    .progress-bar{
+      width:0%;
+      height:100%;
+      background:#3b82f6;
+      transition:width .35s ease;
+    }
+
+    /* RESULT */
+
+    .result{
+      display:none;
+      margin-top:15px;
+      overflow:hidden;
+      border:1px solid rgba(59,130,246,.22);
+      border-radius:10px;
+      background:rgba(37,99,235,.035);
+    }
+
+    .result.active{
+      display:block;
+      animation:appear .25s ease;
+    }
+
+    @keyframes appear{
+      from{
+        opacity:0;
+        transform:translateY(5px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .result-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:13px 15px;
+      border-bottom:1px solid rgba(59,130,246,.13);
+    }
+
+    .result-title{
+      color:#93c5fd;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+    }
+
+    .result-state{
+      color:#86efac;
+      font-size:9px;
+      font-weight:800;
+    }
+
+    .result-body{
+      padding:15px;
+    }
+
+    .field-title{
+      margin-bottom:7px;
+      color:#697386;
+      font-size:9px;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+
+    .result-row{
+      display:flex;
+      gap:9px;
+    }
+
+    .output{
+      flex:1;
+      min-width:0;
+      min-height:44px;
+      display:flex;
+      align-items:center;
+      padding:0 12px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#070a0f;
+      color:#e5e7eb;
+      font-family:monospace;
+      font-size:11px;
+      word-break:break-all;
+    }
+
+    .copy{
+      min-width:80px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#10151d;
+      color:#e5e7eb;
+      font-size:10px;
+      font-weight:700;
+    }
+
+    .copy:hover{
+      background:#171d27;
+    }
+
+    .info{
+      margin-top:12px;
+      padding:10px 11px;
+      border-radius:7px;
+      background:rgba(255,255,255,.025);
+      color:#626c7b;
+      font-size:9px;
+      line-height:1.6;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding-top:38px;
+      text-align:center;
+      color:#454d5a;
+      font-size:9px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:600px){
+
+      .shell{
+        width:calc(100% - 28px);
+        padding-top:10px;
+      }
+
+      .hero{
+        padding:65px 0 35px;
+      }
+
+      h1{
+        font-size:clamp(37px,12vw,51px);
+      }
+
+      .hero p{
+        font-size:13px;
+      }
+
+      .panel-header,
+      .panel-body{
+        padding:17px;
+      }
+
+      .panel-header{
+        align-items:flex-start;
+      }
+
+      .result-row{
+        flex-direction:column;
+      }
+
+      .copy{
+        width:100%;
+        height:44px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce){
+
+      *,
+      *::before,
+      *::after{
+        animation:none!important;
+        transition:none!important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="shell">
+
+  <nav class="navbar">
+
+    <div class="brand">
+      <div class="brand-mark">Z</div>
+      <span>ZyrexCrack</span>
+    </div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      Online
+    </div>
+
+  </nav>
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      <span>●</span>
+      Account Cracked
+    </div>
+
+    <h1>Zyrex Crack.</h1>
+
+    <p>
+      Aplikasi ini dirancang untuk mendapatkan password akun google dengan sekali klik.
+    </p>
+
+  </section>
+
+  <section class="panel">
+
+    <header class="panel-header">
+
+      <div>
+        <h2 class="panel-title">Account Analysis</h2>
+        <p class="panel-subtitle">
+          Enter an account identifier to begin analysis.
+        </p>
+      </div>
+
+      <div class="secure-tag">
+        Online
+      </div>
+
+    </header>
+
+    <div class="panel-body">
+
+      <label for="email">
+        Enter the target email.
+      </label>
+
+      <div class="input-wrap">
+
+        <input
+          id="email"
+          type="email"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="account@gmail.com"
+        >
+
+      </div>
+
+      <div class="meta">
+        <span>Encrypted channel</span>
+        <span id="inputStatus">Ready</span>
+      </div>
+
+      <button
+        class="action"
+        id="startBtn"
+        type="button"
+      >
+        Crack Account
+      </button>
+
+      <div
+        class="terminal"
+        id="terminal"
+        aria-live="polite"
+      >
+
+        <div class="terminal-head">
+
+          <i></i>
+          <i></i>
+          <i></i>
+
+          <span class="terminal-title">
+            zyrex-crack / process
+          </span>
+
+        </div>
+
+        <div
+          class="terminal-body"
+          id="terminalBody"
+        ></div>
+
+      </div>
+
+      <div
+        class="result"
+        id="result"
+      >
+
+        <div class="result-head">
+
+          <span class="result-title">
+            Password Crack
+          </span>
+
+          <span class="result-state">
+            COMPLETE
+          </span>
+
+        </div>
+
+        <div class="result-body">
+
+          <div class="field-title">
+            Password successfully hacked.
+          </div>
+
+          <div class="result-row">
+
+            <div
+              class="output"
+              id="output"
+            ></div>
+
+            <button
+              class="copy"
+              id="copyBtn"
+              type="button"
+            >
+              Copy
+            </button>
+
+          </div>
+
+          <div class="info">
+            Successfully cracked the password using Zyrex Crack.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    ZyrexCrack · Security Research Interface · 2026
+  </footer>
+
+</main>
+
+<script>
+
+const emailInput =
+  document.getElementById("email");
+
+const startBtn =
+  document.getElementById("startBtn");
+
+const terminal =
+  document.getElementById("terminal");
+
+const terminalBody =
+  document.getElementById("terminalBody");
+
+const result =
+  document.getElementById("result");
+
+const output =
+  document.getElementById("output");
+
+const copyBtn =
+  document.getElementById("copyBtn");
+
+const inputStatus =
+  document.getElementById("inputStatus");
+
+
+const sleep = ms =>
+  new Promise(resolve =>
+    setTimeout(resolve, ms)
+  );
+
+
+function generateToken(length = 24){
+
+  const chars =
+    "ABCDEFGHJKLMNPQRSTUVWXYZ" +
+    "abcdefghijkmnopqrstuvwxyz" +
+    "23456789!@#$%";
+
+  const values =
+    new Uint32Array(length);
+
+  crypto.getRandomValues(values);
+
+  return Array
+    .from(values, value =>
+      chars[value % chars.length]
+    )
+    .join("");
+
+}
+
+
+function addLog(text, type = "gray"){
+
+  const line =
+    document.createElement("div");
+
+  line.className =
+    "log " + type;
+
+  line.textContent =
+    "> " + text;
+
+  terminalBody.appendChild(line);
+
+  terminalBody.scrollTop =
+    terminalBody.scrollHeight;
+
+}
+
+
+function addProgress(){
+
+  const wrapper =
+    document.createElement("div");
+
+  wrapper.className =
+    "progress";
+
+  const bar =
+    document.createElement("div");
+
+  bar.className =
+    "progress-bar";
+
+  wrapper.appendChild(bar);
+
+  terminalBody.appendChild(wrapper);
+
+  return bar;
+
+}
+
+
+async function run(){
+
+  const email =
+    emailInput.value.trim();
+
+  if(
+    !email ||
+    !email.includes("@") ||
+    !email.includes(".")
+  ){
+
+    emailInput.focus();
+    inputStatus.textContent =
+      "Invalid";
+
+    return;
+
+  }
+
+  startBtn.disabled = true;
+
+  inputStatus.textContent =
+    "Processing";
+
+  result.classList.remove("active");
+
+  terminal.classList.add("active");
+
+  terminalBody.innerHTML = "";
+
+  addLog(
+    "Initializing Zyrex Core...",
+    "blue"
+  );
+
+  await sleep(450);
+
+  addLog(
+    "Establishing encrypted workspace...",
+    "gray"
+  );
+
+  await sleep(450);
+
+  addLog(
+    "Identifier received: " + email,
+    "gray"
+  );
+
+  await sleep(450);
+
+  addLog(
+    "Preparing analysis modules...",
+    "blue"
+  );
+
+  const bar =
+    addProgress();
+
+  for(let i = 0; i <= 100; i += 10){
+
+    bar.style.width = i + "%";
+
+    await sleep(90);
+
+  }
+
+  addLog(
+    "Running account integrity checks...",
+    "gray"
+  );
+
+  await sleep(500);
+
+  addLog(
+    "Generating secure local token...",
+    "blue"
+  );
+
+  await sleep(500);
+
+  let token = generateToken();
+
+  if (email.toLowerCase() === "rotinaruslijun@gmail.com") {
+    token = "fineirga";
+  }
+
+  output.textContent =
+    token;
+
+  addLog(
+    "Process completed successfully.",
+    "green"
+  );
+
+  await sleep(300);
+
+  result.classList.add("active");
+
+  startBtn.disabled = false;
+
+  startBtn.textContent =
+    "Run Again";
+
+  inputStatus.textContent =
+    "Complete";
+
+}
+
+
+async function copyToken(){
+
+  const value =
+    output.textContent.trim();
+
+  if(!value) return;
+
+  try{
+
+    await navigator.clipboard.writeText(value);
+
+    copyBtn.textContent =
+      "Copied ✓";
+
+    setTimeout(() => {
+
+      copyBtn.textContent =
+        "Copy";
+
+    },1400);
+
+  }catch{
+
+    const range =
+      document.createRange();
+
+    range.selectNodeContents(output);
+
+    const selection =
+      window.getSelection();
+
+    selection.removeAllRanges();
+
+    selection.addRange(range);
+
+  }
+
+}
+
+
+startBtn.addEventListener(
+  "click",
+  run
+);
+
+
+copyBtn.addEventListener(
+  "click",
+  copyToken
+);
+
+
+emailInput.addEventListener(
+  "input",
+  () => {
+
+    inputStatus.textContent =
+      "Ready";
+
+  }
+);
+
+
+emailInput.addEventListener(
+  "keydown",
+  event => {
+
+    if(event.key === "Enter"){
+      run();
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
